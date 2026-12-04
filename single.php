@@ -247,7 +247,7 @@ while ( have_posts() ) :
 		<main id="main" class="page-shell">
 			<div class="page-container page-container--narrow">
 				<?php if ( $thumb_url ) : ?>
-					<div class="article-hero" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"></div>
+					<div class="article-hero<?php echo eboh_beeld_class(); ?>" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"></div>
 				<?php endif; ?>
 
 				<article class="article-body">
