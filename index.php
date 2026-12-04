@@ -41,6 +41,14 @@ $filter_tabs = array(
 <main id="main" class="page-shell page-shell--muted">
 	<div class="page-container">
 
+		<?php if ( isset( $_GET['archief'] ) ) : ?>
+			<?php get_template_part( 'parts/news-archive' ); ?>
+		<?php else : ?>
+
+		<div class="news-switch">
+			<a class="news-switch__link" href="<?php echo esc_url( add_query_arg( 'archief', 1, $posts_page_id ? get_permalink( $posts_page_id ) : home_url( '/nieuws/' ) ) ); ?>"><?php esc_html_e( 'Nieuwsarchief', 'eboh-v2' ); ?> &rarr;</a>
+		</div>
+
 		<nav class="news-filters" aria-label="<?php esc_attr_e( 'Filter op categorie', 'eboh-v2' ); ?>">
 			<?php
 			$base_url = $posts_page_id ? get_permalink( $posts_page_id ) : home_url( '/nieuws/' );
@@ -89,6 +97,7 @@ $filter_tabs = array(
 		<?php else : ?>
 			<p style="margin-top:32px;"><?php esc_html_e( 'Geen nieuwsberichten gevonden in deze categorie.', 'eboh-v2' ); ?></p>
 		<?php endif; ?>
+		<?php endif; // archief of actueel ?>
 	</div>
 </main>
 

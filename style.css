@@ -4,7 +4,7 @@ Theme URI: https://eboh.nl
 Author: EBOH Development Team
 Author URI: https://eboh.nl
 Description: Donker thema voor EBOH — zwarte achtergrond, witte tekst, rode accenten. Display: Oswald (Dharma Gothic-vervanger, meerdere weights). Body: Archivo.
-Version: 3.1.0
+Version: 3.1.1
 Requires at least: 5.0
 Requires PHP: 7.4
 License: GPL v2 or later
@@ -4241,3 +4241,6 @@ body.admin-bar .site-header { top: 32px; }
     border: 1px solid rgba(255, 255, 255, 0.25);
     font: inherit;
 }
+.news-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+.news-pagination a, .news-pagination span { color: var(--white); text-decoration: none; padding: 6px 10px; }
+.news-pagination .current { background: var(--eboh-red); }
