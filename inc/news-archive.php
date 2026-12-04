@@ -46,3 +46,21 @@ function eboh_eerste_afbeelding( $html ) {
 	}
 	return '';
 }
+
+/**
+ * Moet een afbeelding in zijn geheel getoond worden? Brede banners (met tekst
+ * erop) en staande posters verliezen te veel als ze het vak vullen.
+ */
+function eboh_beeld_passend( $breedte, $hoogte ) {
+	if ( $breedte <= 0 || $hoogte <= 0 ) {
+		return false;
+	}
+	$verhouding = $breedte / $hoogte;
+	return $verhouding >= 2 || $verhouding <= 1;
+}
+
+/** Class voor het vak van de uitgelichte afbeelding van het huidige bericht. */
+function eboh_beeld_class() {
+	$beeld = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
+	return $beeld && eboh_beeld_passend( $beeld[1], $beeld[2] ) ? ' beeld-passend' : '';
+}

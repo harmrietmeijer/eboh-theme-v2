@@ -20,7 +20,7 @@ if ( $leeg ) {
 ?>
 
 <a href="<?php the_permalink(); ?>" class="news-card fade-in-up">
-    <div class="news-card__media<?php echo $leeg ? ' news-card__media--leeg' : ''; ?>" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"
+    <div class="news-card__media<?php echo $leeg ? ' news-card__media--leeg' : eboh_beeld_class(); ?>" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"
          role="img"
          aria-label="<?php echo esc_attr( get_the_title() ); ?>"></div>
     <div class="news-card__body">
