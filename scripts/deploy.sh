@@ -3,6 +3,7 @@
 #
 #   scripts/deploy.sh            # DROOGLOOP: toont wat er geüpload zou worden
 #   scripts/deploy.sh --go       # uploadt echt
+#   scripts/deploy.sh --plugin tools/<naam> # zet een hulpplugin op de server
 #   scripts/deploy.sh --haal MAP # downloadt de themamap van de server (alleen lezen)
 #   scripts/deploy.sh --ls [pad] # toont één map op de server (1 verbinding)
 #
@@ -89,6 +90,23 @@ if [ "${1:-}" = "--haal" ]; then
 	mkdir -p "$doel"
 	printf 'mirror --exclude-glob .env* "%s" "%s"\n' "$(q "$FTP_PATH")" "$(q "$doel")" | lftp_run || { echo "FOUT: ophalen mislukt."; exit 1; }
 	echo "Opgehaald naar $doel"
+	exit 0
+fi
+
+# --- Hulpplugin: `scripts/deploy.sh --plugin tools/<naam>` zet die map in
+# wp-content/plugins/. Overschrijft niets: bestaat de map al, dan stopt hij.
+# Activeren doet de eigenaar zelf in wp-admin.
+if [ "${1:-}" = "--plugin" ]; then
+	bron="${2:?geef de pluginmap op, bv. tools/eboh-oud-nieuws-import}"
+	[ -d "$bron" ] || { echo "FOUT: $bron bestaat niet"; exit 1; }
+	naam="$(basename "$bron")"
+	plugins="$(dirname "$(dirname "$FTP_PATH")")/plugins"
+	lijst="$(printf 'cd "%s"\ncls -1\n' "$(q "$plugins")" | lftp_run)" || { echo "FOUT: kon $plugins niet tonen."; exit 1; }
+	if printf '%s\n' "$lijst" | sed 's|/$||' | grep -qx "$naam"; then
+		echo "FOUT: $plugins/$naam bestaat al; niets overschreven."; exit 1
+	fi
+	printf 'mirror -R --verbose "%s" "%s"\n' "$(q "$bron")" "$(q "$plugins/$naam")" | lftp_run || { echo "FOUT: upload mislukt."; exit 1; }
+	echo "Geplaatst in $plugins/$naam"
 	exit 0
 fi
 
