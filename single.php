@@ -234,7 +234,7 @@ while ( have_posts() ) :
 					<?php if ( $cat_name ) : ?>
 						<span class="article-meta__tag"><?php echo esc_html( $cat_name ); ?></span>
 					<?php endif; ?>
-					<span><?php echo esc_html( date_i18n( 'j M Y', strtotime( get_the_date() ) ) ); ?></span>
+					<span><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>
 					<span>&middot; <?php printf( esc_html__( 'Door %s', 'eboh' ), esc_html( get_the_author() ) ); ?></span>
 				</div>
 				<h1 class="page-hero__title"><?php the_title(); ?></h1>
