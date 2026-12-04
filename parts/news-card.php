@@ -9,12 +9,18 @@
  */
 
 $categories = get_the_category();
-$thumb_url  = get_the_post_thumbnail_url( get_the_ID(), 'large' )
-    ?: get_template_directory_uri() . '/assets/images/news-wedstrijd.jpg';
+// Uitgelichte afbeelding, anders de eerste foto uit de tekst, anders een
+// rustig vlak met het clublogo (niet steeds dezelfde voetbalfoto).
+$thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'large' )
+    ?: eboh_eerste_afbeelding( get_post_field( 'post_content', get_the_ID() ) );
+$leeg      = ! $thumb_url;
+if ( $leeg ) {
+    $thumb_url = get_template_directory_uri() . '/assets/images/logo-eboh.png';
+}
 ?>
 
 <a href="<?php the_permalink(); ?>" class="news-card fade-in-up">
-    <div class="news-card__media" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"
+    <div class="news-card__media<?php echo $leeg ? ' news-card__media--leeg' : ''; ?>" style="background-image: url('<?php echo esc_url( $thumb_url ); ?>');"
          role="img"
          aria-label="<?php echo esc_attr( get_the_title() ); ?>"></div>
     <div class="news-card__body">
