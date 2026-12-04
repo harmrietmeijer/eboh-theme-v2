@@ -30,3 +30,19 @@ function eboh_archief_jaren() {
 	$jaren = $wpdb->get_col( "SELECT DISTINCT YEAR(post_date) FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' ORDER BY 1 DESC" );
 	return array_map( 'intval', $jaren );
 }
+
+/**
+ * Eerste echte afbeelding in een berichttekst ('' als er geen is). Oude
+ * berichten hebben vaak geen uitgelichte afbeelding.
+ */
+function eboh_eerste_afbeelding( $html ) {
+	if ( ! preg_match_all( '/<img\b[^>]*?\bsrc\s*=\s*(["\'])(.*?)\1/i', (string) $html, $m ) ) {
+		return '';
+	}
+	foreach ( $m[2] as $src ) {
+		if ( false === stripos( $src, 'emoji' ) && false === stripos( $src, 'smilies' ) ) {
+			return $src;
+		}
+	}
+	return '';
+}
