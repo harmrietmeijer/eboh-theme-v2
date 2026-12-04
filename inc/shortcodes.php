@@ -201,7 +201,7 @@ function eboh_news_grid_shortcode( $atts ) {
 					</div>
 					<div class="news-card-content">
 						<div class="news-card-meta">
-							<?php echo esc_html( date_i18n( 'j M Y', strtotime( get_the_date() ) ) ); ?>
+							<?php echo esc_html( get_the_date( 'j M Y' ) ); ?>
 						</div>
 						<h3 class="news-card-title">
 							<?php the_title(); ?>

@@ -28,7 +28,7 @@ $thumb_url  = get_the_post_thumbnail_url( get_the_ID(), 'large' )
                 }
                 ?>
             </span>
-            <span class="news-card__date"><?php echo esc_html( date_i18n( 'd M Y', strtotime( get_the_date() ) ) ); ?></span>
+            <span class="news-card__date"><?php echo esc_html( get_the_date( 'd M Y' ) ); ?></span>
         </div>
         <h3 class="news-card__title"><?php the_title(); ?></h3>
         <p class="news-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
