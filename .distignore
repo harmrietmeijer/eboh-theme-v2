@@ -18,3 +18,4 @@ SETUP.md
 deploy.env.example
 docs
 dist
+tools
