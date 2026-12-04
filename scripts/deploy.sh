@@ -3,6 +3,7 @@
 #
 #   scripts/deploy.sh            # DROOGLOOP: toont wat er geüpload zou worden
 #   scripts/deploy.sh --go       # uploadt echt
+#   scripts/deploy.sh --haal MAP # downloadt de themamap van de server (alleen lezen)
 #   scripts/deploy.sh --ls [pad] # toont één map op de server (1 verbinding)
 #
 # Credentials komen uit .env (zie deploy.env.example); dat bestand staat in
@@ -78,6 +79,16 @@ lftp_run() {
 if [ "${1:-}" = "--ls" ]; then
 	echo "== Inhoud van '${2:-/}' op $FTP_HOST ($FTP_PROTO)"
 	printf 'cd "%s"\ncls -1\n' "$(q "${2:-/}")" | lftp_run || { echo "FOUT: kon de map niet tonen."; exit 1; }
+	exit 0
+fi
+
+# --- Alleen lezen: `scripts/deploy.sh --haal <lege map>` downloadt de themamap
+# van de server (zonder .env), om vóór een upload te vergelijken met git.
+if [ "${1:-}" = "--haal" ]; then
+	doel="${2:?geef een lege doelmap op}"
+	mkdir -p "$doel"
+	printf 'mirror --exclude-glob .env* "%s" "%s"\n' "$(q "$FTP_PATH")" "$(q "$doel")" | lftp_run || { echo "FOUT: ophalen mislukt."; exit 1; }
+	echo "Opgehaald naar $doel"
 	exit 0
 fi
 
