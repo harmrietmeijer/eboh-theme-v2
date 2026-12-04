@@ -4,7 +4,7 @@ Theme URI: https://eboh.nl
 Author: EBOH Development Team
 Author URI: https://eboh.nl
 Description: Donker thema voor EBOH — zwarte achtergrond, witte tekst, rode accenten. Display: Oswald (Dharma Gothic-vervanger, meerdere weights). Body: Archivo.
-Version: 3.0.4
+Version: 3.1.0
 Requires at least: 5.0
 Requires PHP: 7.4
 License: GPL v2 or later
@@ -4205,4 +4205,39 @@ body.admin-bar .site-header { top: 32px; }
 .sportlink-notice p {
     margin: 0;
     color: var(--white) !important;
+}
+
+/* --- Nieuwsarchief (template-nieuws.php) --- */
+.news-switch { display: flex; align-items: flex-end; justify-content: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.news-switch__title { margin: 0 auto 0 0; font-family: var(--font-display); text-transform: uppercase; color: var(--white); }
+.news-switch__link {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 2px solid var(--eboh-red);
+    padding-bottom: 4px;
+}
+.news-switch__link:hover { color: var(--eboh-red); }
+.news-years { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.news-years__item {
+    font-family: var(--font-display);
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--white);
+    text-decoration: none;
+}
+.news-years__item:hover { border-color: var(--eboh-red); color: var(--white); }
+.news-years__item.is-active { background: var(--eboh-red); border-color: var(--eboh-red); color: var(--white); }
+.news-search { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.news-search__input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 12px 14px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font: inherit;
 }

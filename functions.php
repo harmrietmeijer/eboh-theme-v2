@@ -964,6 +964,7 @@ require_once get_template_directory() . '/inc/custom-post-types.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/widgets.php';
 require_once get_template_directory() . '/inc/sportlink-api.php';
+require_once get_template_directory() . '/inc/news-archive.php';
 
 // =====================================================================
 // MEMBERSHIP SIGNUP FORM HANDLER
